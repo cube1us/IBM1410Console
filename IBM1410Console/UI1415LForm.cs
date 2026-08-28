@@ -55,6 +55,8 @@ namespace IBM1410Console
         public UI1415LForm(SerialDataPublisher lightOutputPublisher, 
             UDPDataPublisher udpLightOutputPublisher, IBM1410SwitchForm ibm1410SwitchForm) {
             InitializeComponent();
+            this.DoubleBuffered = true;
+
             this.CreateHandle();    // This ensures that controls are created before receiving data from the FPGA 
             this.initLamps(ibm1410SwitchForm);
 
@@ -431,11 +433,21 @@ namespace IBM1410Console
             lampByte = 0;
         }
 
+
+        //  Internal method to stop and restart window updates
+
+        // [System.Runtime.InteropServices.DllImport("user32.dll")]
+        // public static extern int SendMessage(IntPtr hWnd, Int32 wMsg, bool wParam, Int32 lParam);
+
         private void updateLampForm() {
             IBM1410Lamp lamp;
 
             //  Run through the updated lamp bits.  If a bit has changed, update
             //  the corresponding label on the lamp user interface form.
+
+            // SendMessage(this.Handle, 11, false, 0);
+
+            this.SuspendLayout();
 
             for(int i = 0; i < IBM1410Lamp.lampVectorBits; ++i) {
                 if(newLamps[i] != oldLamps[i]) {
@@ -455,6 +467,10 @@ namespace IBM1410Console
 
                 oldLamps[i] = newLamps[i];
             }
+
+            // SendMessage(this.Handle, 11, true, 0);
+
+            this.ResumeLayout();
         }
 
         private void testButton_Click(object sender, EventArgs e) {

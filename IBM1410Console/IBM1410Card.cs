@@ -96,7 +96,7 @@ namespace IBM1410Console
     public class IBM1402Stacker {
 
         private int count;
-        private const int MAXCOUNT = 10000;
+        private const int MAXCOUNT = 100000;
         private string stackerName;
         private string stackerShortName;
         private System.Windows.Forms.Button button;

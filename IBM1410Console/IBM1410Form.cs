@@ -621,6 +621,12 @@ namespace IBM1410Console
                     unitToken = -1;
                     fileNameToken = -1;
 
+                    //  If it is a comment, move on...
+
+                    if(command.Equals("#") ) {
+                        continue;
+                    }
+
                     //  First, validate the command...
 
                     if (command.Equals("ATTACH")) {
@@ -711,7 +717,7 @@ namespace IBM1410Console
                         }
 
                         else if(unit.Length == 3 && unit.Substring(2,1) == "1") {
-                            if(unit.Equals("RD1")) {
+                            if(unit.ToUpper().Equals("RD1")) {
                                 Debug.WriteLine("     Loading " + unit + " from file " + commandFileName);
                                 IBM1402Form.doReaderStop();
                                 IBM1402Form.doReaderLoad(commandFileName);
@@ -722,7 +728,7 @@ namespace IBM1410Console
                     }
 
                     else if (command.Equals("LOAD")) {
-                        if (unit.Equals("CORE")) {
+                        if (unit.ToUpper().Equals("CORE")) {
                             Debug.WriteLine("     Loading core from file " + commandFileName);
                             loadCoreFile(commandFileName, false);
                         }
@@ -733,20 +739,26 @@ namespace IBM1410Console
                     }
 
                     else if (command.Equals("SET")) {
-                        if (unit.Equals("CPU")) {
-                            if(commandFileName.Equals("1410")) {
+                        if (unit.ToUpper().Equals("CPU")) {
+                            if (commandFileName.Equals("1410")) {
                                 IBM1410SwitchForm.set1410or1401(false);
                             }
-                            else if(commandFileName.Equals("1401")) {
+                            else if (commandFileName.Equals("1401")) {
                                 IBM1410SwitchForm.set1410or1401(true);
                             }
                             else {
-                                Debug.WriteLine("     SET command syntax error. CPU is not 1401 or 1410.  Ignored.");
+                                Debug.WriteLine("     SET CPU command syntax error. CPU is not 1401 or 1410.  Ignored.");
+                                ++totalErrors;
+                            }
+                        }
+                        else if (unit.Equals("SENSE")) {
+                            if (!IBM1410SwitchForm.setSenseSwitch(commandFileName)) {
+                                Debug.WriteLine("     SET SENSE command error.  Not A thru G or WM.  Ignored.");
                                 ++totalErrors;
                             }
                         }
                         else {
-                            Debug.WriteLine("     LOAD command syntax error. Unit is not CPU...");
+                            Debug.WriteLine("     SET command syntax error. Unit is not CPU or SENSE");
                             ++totalErrors;
                         }
                     }

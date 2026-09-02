@@ -28,6 +28,7 @@ using System.Diagnostics;
 using System.Threading;
 using System.Net.Sockets;
 using System.Net;
+using System.Reflection.Metadata.Ecma335;
 
 
 namespace IBM1410Console
@@ -658,6 +659,47 @@ namespace IBM1410Console
         public void set1410or1401(bool set1401) {
             setToggleSwitch(SWITCH_TOG_1401_MODE_PL1_INDEX, set1401);
             compat1401CheckBox.Checked = set1401;
+        }
+
+        public bool setSenseSwitch(String senseSwitch) {
+            switch (senseSwitch.ToUpper()) {
+                case "A":
+                    setToggleSwitch(SWITCH_TOG_SENSE_SW_C_PL1_INDEX, true);
+                    senseACheckBox.Checked = true;
+                    break;
+                case "B":
+                    setToggleSwitch(SWITCH_TOG_SENSE_SW_B_PL1_INDEX, true);
+                    senseBCheckBox.Checked = true;
+                    break;
+                case "C":
+                    setToggleSwitch(SWITCH_TOG_SENSE_SW_A_PL1_INDEX, true);
+                    senseCCheckBox.Checked = true;
+                    break;
+                case "D":
+                    setToggleSwitch(SWITCH_TOG_SENSE_SW_8_PL1_INDEX, true);
+                    senseDCheckBox.Checked = true;
+                    break;
+                case "E":
+                    setToggleSwitch(SWITCH_TOG_SENSE_SW_4_PL1_INDEX, true);
+                    senseECheckBox.Checked = true;
+                    break;
+                case "F":
+                    setToggleSwitch(SWITCH_TOG_SENSE_SW_2_PL1_INDEX, true);
+                    senseFCheckBox.Checked = true;
+                    break;
+                case "G":
+                    setToggleSwitch(SWITCH_TOG_SENSE_SW_1_PL1_INDEX, true);
+                    senseGCheckBox.Checked = true;
+                    break;
+                case "WM":
+                    setToggleSwitch(SWITCH_TOG_SENSE_SW_W_PL1_INDEX, true);
+                    senseWMCheckBox.Checked = true;
+                    break;
+                default:
+                    return false;
+
+            }
+            return true;
         }
     }
 }
